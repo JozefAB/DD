@@ -1,0 +1,11 @@
+{
+    "name": "dick-doodle/studio",
+    "description": "Editorial, provenance, reservations and ownership for Richard Doodle",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "DickDoodle\\Studio\\": "src/"
+        }
+    }
+}

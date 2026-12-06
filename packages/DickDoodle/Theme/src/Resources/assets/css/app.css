@@ -1,0 +1,78 @@
+@import '../../../../../../Webkul/Shop/src/Resources/assets/css/app.css';
+@import './storefront.css';
+
+:root { font-family: "Times New Roman", Times, serif; color: #000; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: #000; font-family: "Times New Roman", Times, serif; background-color: #8ec7e8; background-image: radial-gradient(#fff 1.5px, transparent 2px), linear-gradient(135deg, #b9e5ff 25%, transparent 25%), linear-gradient(225deg, #b9e5ff 25%, transparent 25%); background-size: 18px 18px, 70px 70px, 70px 70px; }
+body > #app { width: min(980px, calc(100% - 20px)); min-height: 100vh; margin: 12px auto; border: 4px ridge #ddd; background: #fff; box-shadow: 8px 8px 0 #23517b; }
+a { color: #0000ee; text-decoration: underline; }
+a:visited { color: #660099; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid #e00000 !important; outline-offset: 2px; }
+#main { min-height: 55vh; background: transparent !important; }
+.dd-home { background: #fff; }
+.dd-tinybar { padding: 3px 8px; background: #000080; color: #fff; text-align: right; font: 11px Arial, sans-serif; }
+.dd-header { padding: 15px 8px 9px; text-align: center; background: linear-gradient(#fff, #c5dbff); }
+.dd-header h1 { margin: 0; color: #000080; font: 700 clamp(30px, 7vw, 55px)/1 "Times New Roman", serif; text-shadow: 3px 3px #ff0; }
+.dd-sub { margin: 4px 0; color: #c00; font-size: 19px; font-weight: bold; }
+.dd-stars { color: #e00000; letter-spacing: 7px; }
+.dd-welcome { overflow: hidden; border-block: 2px solid #00f; background: #ffff80; color: #d00000; font: bold 17px Arial, sans-serif; white-space: nowrap; }
+.dd-welcome span { display: inline-block; padding: 6px 0; animation: dd-slide 14s linear infinite; }
+@keyframes dd-slide { from { transform: translateX(980px); } to { transform: translateX(-100%); } }
+.dd-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 10px; border-bottom: 3px ridge #eee; background: #c0c0c0; }
+.dd-nav a, .dd-button { display: inline-block; padding: 6px 12px; border: 3px outset #eee; background: #ddd; color: #000; text-decoration: none; font: bold 13px Arial, sans-serif; }
+.dd-nav a:active, .dd-button:active { border-style: inset; }
+.dd-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); }
+.dd-sidebar { padding: 9px; border-right: 3px ridge #ddd; background: #ffe9a9; }
+.dd-sidebox { margin-bottom: 10px; border: 2px solid #000080; background: #fff; }
+.dd-sidebox h2 { margin: 0; padding: 4px; background: #000080; color: #fff; text-align: center; font: bold 14px Arial, sans-serif; }
+.dd-sidebox > div, .dd-sidebox ul { margin: 0; padding: 8px; font-size: 14px; }
+.dd-sidebox ul { padding-left: 25px; }
+.dd-sidebox li { margin-bottom: 6px; }
+.dd-counter { display: block; width: max-content; margin: 7px auto; padding: 3px 5px; border: 2px inset #aaa; background: #000; color: #2cff00; font: bold 16px monospace; letter-spacing: 3px; }
+.dd-content { min-width: 0; padding: 18px; }
+.dd-panel { width: min(780px, calc(100% - 20px)); margin: 20px auto; border: 4px ridge #ddd; background: #fff; box-shadow: 6px 6px 0 #23517b; }
+.dd-content > h1, .dd-content > h2, .dd-main > h2 { margin: 5px 0 10px; padding: 5px; background: #000080; color: #fff; text-align: center; font: bold 22px Arial, sans-serif; }
+.dd-main { min-width: 0; padding: 13px; }
+.dd-intro { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 13px; }
+.dd-intro img, .dd-packing img, .dd-prose img { width: 100%; border: 5px ridge #ddd; }
+.dd-caption { text-align: center; font: italic 12px Arial, sans-serif; }
+.dd-hello { font-size: 18px; }
+.dd-signature { color: #063e9b; font: italic 26px "Comic Sans MS", "Comic Sans", cursive; }
+.dd-divider { margin: 15px 0; color: #d00; text-align: center; letter-spacing: 6px; }
+.dd-notice { padding: 8px; border: 3px double #a00000; background: #fffde0; }
+.dd-shop-title { margin-top: 18px !important; background: #0a740a !important; }
+.dd-filters { margin: 10px 0; text-align: center; }
+.dd-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dd-product { overflow: hidden; border: 2px solid #000; background: #fff; }
+.dd-product img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-bottom: 2px solid #000; object-fit: cover; }
+.dd-product-copy { padding: 8px; text-align: center; }
+.dd-product h2 { margin: 0 0 3px; color: #00e; font-size: 18px; text-decoration: underline; }
+.dd-price, .dd-sold { color: #c00; font-size: 20px; font-weight: bold; }
+.dd-product dl, .dd-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; text-align: left; }
+.dd-product dt, .dd-facts dt { font-weight: bold; }
+.dd-packing { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+.dd-newsletter { margin: 15px 0 4px; padding: 12px; border: 4px dashed red; background: #ffff9d; text-align: center; }
+.dd-newsletter h2 { margin: 0; color: #d00; font: 700 24px Arial, sans-serif; }
+.dd-emailrow { display: flex; max-width: 390px; margin: 9px auto 0; }
+.dd-emailrow input { min-width: 0; flex: 1; padding: 7px; border: 2px inset #ddd; }
+.dd-emailrow button { padding: 7px; border: 2px outset #ddd; background: #ddd; }
+.dd-table-wrap { overflow-x: auto; }
+.dd-table { width: 100%; border-collapse: collapse; background: #f2f2ff; }
+.dd-table th, .dd-table td { padding: 7px; border: 1px solid #000; text-align: left; }
+.dd-table th { background: #0000aa; color: #fff; }
+.dd-journal-entry { margin: 15px 0; padding: 12px; border: 3px double #000080; }
+.dd-facts { margin: 15px 0; }
+.dd-checksum { overflow-wrap: anywhere; font-family: monospace; }
+.dd-account-content { flex: 1; padding: 18px; }
+.dd-owned-artwork { display: grid; grid-template-columns: 140px 1fr; gap: 12px; margin: 12px 0; border: 2px solid #000; padding: 8px; }
+.dd-owned-artwork img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.dd-footer { padding: 13px; border-top: 3px ridge #ddd; background: #c0c0c0; text-align: center; font: 11px Arial, sans-serif; }
+.dd-badges { font-size: 23px; }
+.dd-flash { margin: 8px; padding: 8px; border: 3px outset #ddd; background: #ff0; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dd-welcome { white-space: normal; text-align: center; } .dd-welcome span { animation: none; } }
+@media (min-width: 651px) and (max-width: 1180px) { #main .w-screen { width: 100% !important; } }
+@media (max-width: 650px) { body > #app { width: 100%; margin: 0; border-width: 0; box-shadow: none; } .dd-tinybar { text-align: center; } .dd-layout { grid-template-columns: 1fr; } .dd-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-right: 0; border-bottom: 3px ridge #ddd; } .dd-sidebox { margin: 0; } .dd-intro, .dd-packing { grid-template-columns: 1fr; } .dd-intro figure { max-width: 330px; margin: auto; } .dd-welcome span { animation: none; white-space: normal; text-align: center; padding: 7px; } .dd-nav a { flex: 1; text-align: center; } .dd-main { padding: 10px; } }
+@media (max-width: 420px) { .dd-header h1 { font-size: 34px; } .dd-layout { display: block; } .dd-sidebar { grid-template-columns: 1fr; } .dd-products { grid-template-columns: 1fr; } .dd-emailrow { display: block; } .dd-emailrow input, .dd-emailrow button { width: 100%; } .dd-emailrow button { margin-top: 4px; } .dd-nav { gap: 3px; padding: 6px; } .dd-nav a { padding: 6px 4px; font-size: 11px; } .dd-panel { width: 100%; margin: 0; box-shadow: none; } }

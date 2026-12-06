@@ -1,0 +1,58 @@
+[
+  {
+    "name": "product",
+    "width": 1440,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": []
+  },
+  {
+    "name": "search",
+    "width": 1440,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": [
+      "30px",
+      "30px",
+      "30px"
+    ]
+  },
+  {
+    "name": "list",
+    "width": 1440,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": [
+      "30px",
+      "30px",
+      "30px"
+    ]
+  },
+  {
+    "name": "product",
+    "width": 360,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": []
+  },
+  {
+    "name": "search",
+    "width": 360,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": []
+  },
+  {
+    "name": "list",
+    "width": 360,
+    "broken": 0,
+    "mounted": true,
+    "overflow": 0,
+    "padding": []
+  }
+]

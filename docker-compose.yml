@@ -1,0 +1,68 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        image: dick-doodle-php:8.4.12
+        working_dir: /var/www/html
+        command: php artisan serve --host=0.0.0.0 --port=8000
+        ports:
+            - '${APP_PORT:-8791}:8000'
+        volumes:
+            - '.:/var/www/html'
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        networks:
+            - studio
+
+    mysql:
+        image: mysql:8.4
+        ports:
+            - '${FORWARD_DB_PORT:-3308}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: local-root-only
+            MYSQL_DATABASE: bagisto
+            MYSQL_USER: bagisto
+            MYSQL_PASSWORD: local-bagisto-only
+        volumes:
+            - 'studio-mysql:/var/lib/mysql'
+        networks:
+            - studio
+        healthcheck:
+            test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-plocal-root-only']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    redis:
+        image: redis:7.4-alpine
+        ports:
+            - '${FORWARD_REDIS_PORT:-6380}:6379'
+        volumes:
+            - 'studio-redis:/data'
+        networks:
+            - studio
+        healthcheck:
+            test: ['CMD', 'redis-cli', 'ping']
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    mailpit:
+        image: axllent/mailpit:v1.27
+        ports:
+            - '${FORWARD_MAILPIT_SMTP_PORT:-1026}:1025'
+            - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8026}:8025'
+        networks:
+            - studio
+
+networks:
+    studio:
+        driver: bridge
+
+volumes:
+    studio-mysql:
+    studio-redis:

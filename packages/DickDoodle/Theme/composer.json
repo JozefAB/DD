@@ -1,0 +1,17 @@
+{
+    "name": "dick-doodle/theme",
+    "description": "Richard Doodle storefront theme",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "DickDoodle\\Theme\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DickDoodle\\Theme\\Providers\\ThemeServiceProvider"
+            ]
+        }
+    }
+}
