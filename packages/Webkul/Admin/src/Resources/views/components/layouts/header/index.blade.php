@@ -2,7 +2,7 @@
     $admin = auth()->guard('admin')->user();
 @endphp
 
-<header class="sticky top-0 z-[10001] flex items-center justify-between border-b bg-white px-2 py-2 dark:border-gray-800 dark:bg-gray-900 sm:px-4 sm:py-2.5">
+<header class="dd-admin-header sticky top-0 z-[10001] flex items-center justify-between px-2 py-2 sm:px-4 sm:py-2.5">
     <div class="flex items-center gap-1 sm:gap-1.5">
         <!-- Hamburger Menu -->
         <i
@@ -12,21 +12,8 @@
         </i>
 
         <!-- Logo -->
-        <a href="{{ route('admin.dashboard.index') }}" class="flex-shrink-0">
-            @if ($logo = core()->getConfigData('general.design.admin_logo.logo_image'))
-                <img
-                    class="h-8 w-auto sm:h-10"
-                    src="{{ Storage::url($logo) }}"
-                    alt="{{ config('app.name') }}"
-                />
-            @else
-                <img
-                    src="{{ request()->cookie('dark_mode') ? bagisto_asset('images/dark-logo.svg') : bagisto_asset('images/logo.svg') }}"
-                    class="h-8 w-auto sm:h-10"
-                    id="logo-image"
-                    alt="{{ config('app.name') }}"
-                />
-            @endif
+        <a href="{{ route('admin.dashboard.index') }}" class="dd-admin-header-brand flex-shrink-0">
+            <x-admin::layouts.brand />
         </a>
 
         <!-- Mega Search Bar Vue Component -->
@@ -97,13 +84,6 @@
             <!-- Admin Dropdown -->
             <x-slot:content class="!p-0">
                 <div class="flex items-center gap-1.5 border border-b-gray-300 px-4 py-2 dark:border-gray-800 sm:px-5 sm:py-2.5">
-                    <img
-                        src="{{ url('cache/logo/bagisto.png') }}"
-                        class="sm:h-6 sm:w-6"
-                        width="20"
-                        height="20"
-                    />
-
                     <!-- Version -->
                     <p class="text-xs text-gray-400 sm:text-sm">
                         @lang('admin::app.components.layouts.header.app-version', ['version' => 'v' . core()->version()])
@@ -148,27 +128,14 @@
     <!-- Drawer Header -->
     <x-slot:header>
         <div class="flex items-center justify-between">
-            @if ($logo = core()->getConfigData('general.design.admin_logo.logo_image'))
-                <img
-                    src="{{ Storage::url($logo) }}"
-                    class="h-8 w-auto sm:h-10"
-                    alt="{{ config('app.name') }}"
-                />
-            @else
-                <img
-                    src="{{ request()->cookie('dark_mode') ? bagisto_asset('images/dark-logo.svg') : bagisto_asset('images/logo.svg') }}"
-                    class="h-8 w-auto sm:h-10"
-                    id="logo-image"
-                    alt="{{ config('app.name') }}"
-                />
-            @endif
+            <x-admin::layouts.brand />
         </div>
     </x-slot>
 
     <!-- Drawer Content -->
     <x-slot:content class="p-3 sm:p-4">
         <div class="journal-scroll h-[calc(100vh-100px)] overflow-auto">
-            <nav class="grid w-full gap-1.5 sm:gap-2">
+            <nav class="dd-admin-menu grid w-full gap-1.5 sm:gap-2">
                 <!-- Navigation Menu -->
                 @foreach (menu()->getItems('admin') as $menuItem)
                     <div class="group/item relative">
@@ -870,10 +837,6 @@
             data() {
                 return {
                     isDarkMode: {{ request()->cookie('dark_mode') ?? 0 }},
-
-                    logo: "{{ bagisto_asset('images/logo.svg') }}",
-
-                    dark_logo: "{{ bagisto_asset('images/dark-logo.svg') }}",
                 };
             },
 
@@ -889,15 +852,7 @@
 
                     document.documentElement.classList.toggle('dark', this.isDarkMode === 1);
 
-                    if (this.isDarkMode) {
-                        this.$emitter.emit('change-theme', 'dark');
-
-                        document.getElementById('logo-image').src = this.dark_logo;
-                    } else {
-                        this.$emitter.emit('change-theme', 'light');
-
-                        document.getElementById('logo-image').src = this.logo;
-                    }
+                    this.$emitter.emit('change-theme', this.isDarkMode ? 'dark' : 'light');
                 },
 
                 isDarkModeCookie() {

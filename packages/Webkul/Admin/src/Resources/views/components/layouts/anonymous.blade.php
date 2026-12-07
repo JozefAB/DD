@@ -27,24 +27,9 @@
         name="base-url"
         content="{{ url()->to('/') }}"
     >
-    <meta 
-        name="generator" 
-        content="Bagisto"
-    >
-
     @stack('meta')
 
     @bagistoVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    />
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
-        rel="stylesheet"
-    />
 
     @if ($favicon = core()->getConfigData('general.design.admin_logo.favicon'))
         <link
@@ -56,7 +41,7 @@
     @else
         <link
             type="image/x-icon"
-            href="{{ bagisto_asset('images/favicon.ico') }}"
+            href="{{ bagisto_asset('images/studio-favicon.ico') }}"
             rel="shortcut icon"
             sizes="16x16"
         />
@@ -71,10 +56,9 @@
     {!! view_render_event('bagisto.admin.layout.head') !!}
 </head>
 
-<body>
+<body class="dd-admin dd-admin-guest">
     {!! view_render_event('bagisto.admin.layout.body.before') !!}
 
-    <!-- Built With Bagisto -->
     <div id="app">
         <!-- Flash Message Blade Component -->
         <x-admin::flash-group />

@@ -1,0 +1,242 @@
+.dd-admin {
+    --studio-blue: #000080;
+    --studio-ink: #151515;
+    --studio-link: #0000c4;
+    --studio-paper: #fffef0;
+    --studio-white: #fff;
+    --studio-silver: #ddd;
+    --studio-edge: #eee;
+    --studio-yellow: #ffff9d;
+    --studio-shadow: #23517b;
+    --studio-background: #8ec7e8;
+    --studio-pattern: #b9e5ff;
+    --studio-dot: #fff;
+    --studio-masthead: linear-gradient(#fff, #c5dbff);
+    --studio-focus: #a00000;
+
+    color: var(--studio-ink);
+    font-family: Arial, sans-serif;
+    background-color: var(--studio-background);
+    background-image: radial-gradient(var(--studio-dot) 1.5px, transparent 2px),
+        linear-gradient(135deg, var(--studio-pattern) 25%, transparent 25%),
+        linear-gradient(225deg, var(--studio-pattern) 25%, transparent 25%);
+    background-size: 18px 18px, 70px 70px, 70px 70px;
+}
+
+.dark .dd-admin {
+    --studio-blue: #d2d8ff;
+    --studio-ink: #f1edf6;
+    --studio-link: #c2caff;
+    --studio-paper: #202636;
+    --studio-white: #293144;
+    --studio-silver: #374159;
+    --studio-edge: #79839a;
+    --studio-yellow: #ffef8c;
+    --studio-shadow: #101424;
+    --studio-background: #191e2d;
+    --studio-pattern: #242d42;
+    --studio-dot: #3b4761;
+    --studio-masthead: linear-gradient(#343d58, #202636);
+    --studio-focus: #ffef8c;
+}
+
+.dd-admin #app :focus-visible {
+    outline: 2px solid var(--studio-focus);
+    outline-offset: 2px;
+}
+
+.dd-admin .dd-admin-header {
+    background: var(--studio-masthead);
+    border-block-end: 3px ridge var(--studio-edge);
+}
+
+.dd-admin-header-brand {
+    max-inline-size: clamp(7rem, 24vw, 17rem);
+}
+
+.dd-admin-wordmark {
+    display: block;
+    color: var(--studio-blue);
+    font: bold clamp(1rem, 2.2vw, 1.65rem)/1.08 "Times New Roman", Times, serif;
+    text-shadow: 1px 1px var(--studio-yellow);
+}
+
+.dark .dd-admin-wordmark {
+    text-shadow: 1px 1px #000;
+}
+
+.dd-admin-logo {
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: 2.5rem;
+    object-fit: contain;
+}
+
+.dd-admin .dd-admin-sidebar {
+    background: var(--studio-paper);
+    border-inline-end: 3px ridge var(--studio-edge);
+}
+
+.dd-admin .dd-admin-sidebar-toggle,
+.dd-admin .dd-admin-footer {
+    background: var(--studio-silver);
+    border-block-start: 3px ridge var(--studio-edge);
+    color: var(--studio-ink);
+}
+
+.dd-admin .dd-admin-menu .group\/item > a:first-child {
+    border: 2px outset var(--studio-edge);
+    border-radius: 0;
+    background: var(--studio-silver);
+    color: var(--studio-ink);
+}
+
+.dd-admin .dd-admin-menu .group\/item > a:first-child:is(:hover, :focus-visible, .bg-blue-600) {
+    background: var(--studio-yellow);
+    border-style: inset;
+    color: #151515;
+}
+
+.dd-admin .dd-admin-menu .group\/item > a:first-child :is(p, span, svg) {
+    color: inherit;
+}
+
+.dd-admin .dd-admin-workspace > :first-child .box-shadow,
+.dd-admin .dd-admin-workspace .dd-admin-footer {
+    border: 3px ridge var(--studio-edge);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--studio-shadow);
+}
+
+.dd-admin .dd-admin-workspace :is(h1, h2, p.text-xl.font-bold) {
+    color: var(--studio-blue);
+    font-family: "Times New Roman", Times, serif;
+}
+
+.dd-admin :is(.primary-button, .secondary-button) {
+    border: 2px outset var(--studio-edge);
+    border-radius: 0;
+    color: var(--studio-ink);
+    background: var(--studio-silver);
+    box-shadow: 2px 2px 0 var(--studio-shadow);
+}
+
+.dd-admin .primary-button {
+    background: var(--studio-yellow);
+    color: #151515;
+}
+
+.dd-admin :is(.primary-button, .secondary-button):active {
+    border-style: inset;
+    box-shadow: none;
+}
+
+.dd-admin .transparent-button,
+.dd-admin :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) {
+    border-radius: 0;
+}
+
+.dd-admin :is(input:is([type="email"], [type="password"], [type="search"], [type="text"], [type="number"]), textarea, select) {
+    border-style: inset;
+    border-color: var(--studio-edge);
+}
+
+.dd-admin-auth {
+    display: grid;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding: 1.25rem;
+    place-items: center;
+}
+
+.dd-admin-auth-window {
+    inline-size: min(100%, 29rem);
+    border: 4px ridge var(--studio-edge);
+    background: var(--studio-paper);
+    box-shadow: 6px 6px 0 var(--studio-shadow);
+}
+
+.dd-admin-auth-brand {
+    display: grid;
+    min-block-size: 5.5rem;
+    padding: 0.9rem;
+    place-items: center;
+    background: var(--studio-masthead);
+    text-align: center;
+}
+
+.dd-admin-auth-brand .dd-admin-wordmark {
+    font-size: clamp(1.75rem, 6vw, 2.55rem);
+    text-shadow: 2px 2px #ffff00;
+}
+
+.dd-admin-auth-brand .dd-admin-logo {
+    block-size: 3.5rem;
+}
+
+.dd-admin-auth-title {
+    padding: 0.45rem 1.125rem;
+    border-block-end: 2px solid #ffff80;
+    color: #fff;
+    background: #000080;
+    font: bold 1.05rem/1.4 Arial, sans-serif;
+}
+
+.dd-admin-auth-fields {
+    padding: 1.125rem 1.125rem 0.35rem;
+}
+
+.dd-admin .dd-admin-auth-fields input {
+    min-block-size: 2.5rem;
+    border: 2px inset var(--studio-edge);
+    border-radius: 0;
+    color: var(--studio-ink);
+    background: var(--studio-white);
+    font-size: 1rem;
+}
+
+.dd-admin-auth-fields input::placeholder {
+    color: #5c6676;
+}
+
+.dd-admin .dd-admin-password-input {
+    padding-inline-end: 3rem;
+}
+
+.dd-admin-password-toggle {
+    position: absolute;
+    inset-block-start: 1.65rem;
+    inset-inline-end: 0.25rem;
+    display: grid;
+    inline-size: 2rem;
+    block-size: 2rem;
+    place-items: center;
+    border: 2px outset var(--studio-edge);
+    background: var(--studio-silver);
+    font-size: 1.125rem;
+}
+
+.dd-admin-password-toggle[aria-pressed="true"] {
+    border-style: inset;
+}
+
+.dd-admin-auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    border-block-start: 3px ridge var(--studio-edge);
+    background: var(--studio-silver);
+}
+
+.dd-admin-auth-link {
+    color: var(--studio-link);
+    font-size: 0.875rem;
+    text-decoration: underline;
+}
+
+.dd-admin-auth-actions .primary-button {
+    min-block-size: 2.5rem;
+}
